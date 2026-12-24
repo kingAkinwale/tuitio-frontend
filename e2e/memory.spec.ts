@@ -81,14 +81,14 @@ test("dashboard closes SSE streams on navigation and keeps heap growth bounded",
   const initialStats = await eventSourceStats(page);
 
   for (let i = 0; i < 8; i += 1) {
-    await page.getByRole("link", { name: "Institutions" }).click();
+    await page.getByRole("link", { name: "Institutions", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Institutions", level: 1 })).toBeVisible();
     // Leaving the dashboard must unmount the feed and close its EventSource.
     await expect
       .poll(async () => (await eventSourceStats(page)).active, { timeout: 5_000 })
       .toBe(0);
 
-    await page.getByRole("link", { name: "Dashboard" }).click();
+    await page.getByRole("link", { name: "Dashboard", exact: true }).click();
     await expect(page.getByRole("heading", { name: "Dashboard", level: 1 })).toBeVisible();
   }
 
