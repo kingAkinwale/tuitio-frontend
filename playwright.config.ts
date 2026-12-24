@@ -6,6 +6,9 @@ import { defineConfig, devices } from "@playwright/test";
  */
 export default defineConfig({
   testDir: "./e2e",
+  // Performance budget measurements need a production build and their own
+  // config (playwright.perf.config.ts / `pnpm perf:measure`).
+  testIgnore: /performance\.spec\.ts/,
   timeout: 120_000,
   expect: { timeout: 15_000 },
   fullyParallel: false,

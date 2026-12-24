@@ -54,3 +54,17 @@ jobs:
           start=$SECONDS
           pnpm build
           echo "Build finished in $((SECONDS - start))s"
+
+      - name: Check bundle size budgets
+        run: |
+          pnpm size
+          pnpm bundle:check
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Measure FCP and TTI
+        run: pnpm perf:measure
+
+      - name: Enforce performance budgets
+        run: pnpm perf:check -- --require-metrics
