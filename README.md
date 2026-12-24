@@ -153,6 +153,8 @@ standalone app from a Chromium-based browser.
   (props, defaults, examples, accessibility notes).
 - [docs/STATE_MANAGEMENT.md](docs/STATE_MANAGEMENT.md) — where state lives, the
   API-to-component data flow, and caching/revalidation.
+- [docs/PERFORMANCE_BUDGETS.md](docs/PERFORMANCE_BUDGETS.md) — bundle size,
+  FCP, and TTI budgets enforced in CI and how to run them locally.
 
 ## Deployment
 
