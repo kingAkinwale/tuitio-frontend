@@ -5,6 +5,7 @@ import { WalletProvider } from "@/components/WalletProvider";
 import { SiteNav } from "@/components/SiteNav";
 import { SessionBanner } from "@/components/SessionBanner";
 import { BackendStatus } from "@/components/BackendStatus";
+import { IndexerStatusBanner } from "@/components/IndexerStatusBanner";
 import { CommandPalette } from "@/components/CommandPalette";
 import { QuickActions } from "@/components/QuickActions";
 import { buildRootMetadata } from "@/lib/metadata";
@@ -71,6 +72,7 @@ export default function RootLayout({
             <SessionBanner />
             <AnalyticsProvider />
             <BackendStatus />
+            <IndexerStatusBanner />
             <header className="border-b border-neutral-800">
               <SiteNav />
               <CommandPalette />
