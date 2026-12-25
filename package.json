@@ -13,20 +13,25 @@
     "size": "size-limit",
     "bundle:check": "node scripts/bundle-size.mjs",
     "bundle:update": "node scripts/bundle-size.mjs --update-history bundle-size/history.json",
+    "perf:measure": "playwright test --config playwright.perf.config.ts",
+    "perf:check": "node scripts/performance-budget.mjs",
     "test:memory": "playwright test e2e/memory.spec.ts",
     "test:e2e": "playwright test",
     "check-env": "node scripts/check-env.mjs",
     "verify:cache": "node scripts/verify-cache-headers.mjs"
   },
   "dependencies": {
+    "@lobstrco/signer-extension-api": "^3.0.0",
     "@sentry/nextjs": "^11.29.0",
     "@stellar/freighter-api": "^6.0.1",
     "@stellar/stellar-sdk": "^17.0.1",
+    "jspdf": "^4.2.1",
     "next": "16.5.3",
     "react": "19.2.8",
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@size-limit/file": "^14.3.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.2",
@@ -34,23 +39,21 @@
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",
-    "@playwright/test": "^1.49.0",
+    "axe-core": "^4.10.2",
     "eslint": "^9",
     "eslint-config-next": "16.5.3",
     "jsdom": "^31.3.0",
     "size-limit": "^14.3.0",
     "tailwindcss": "^4",
     "typescript": "^5",
-    "vitest": "^4.1.12"
+    "vitest": "^3.2.7"
   },
+  "packageManager": "pnpm@12.3.4",
   "overrides": {
     "axios": "1.23.0",
     "brace-expansion@<1.1.20": "1.1.20",
     "brace-expansion@>=4.0.0 <5.0.11": "5.0.11",
     "cross-spawn": "7.1.1",
-    "source-map-js": "1.2.2",
-    "vite": "7.3.8",
-    "zod": "4.6.6"
-  },
-  "packageManager": "pnpm@12.10.0"
+    "source-map-js": "1.2.2"
+  }
 }

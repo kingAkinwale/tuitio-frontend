@@ -32,11 +32,14 @@ through the Soroban contracts via a Freighter wallet.
 - **Institution dashboard** — role-aware view for a registered school: what it
   is owed, which terms it can attest right now, and one-click attestation.
   Tells an unregistered wallet plainly that it is not in the registry.
-- **Dispute resolution** — for whoever the escrow contract names as admin:
-  every disputed term with the context to judge it, and a confirmation step
-  before paying the institution or refunding the sponsor. The admin address is
-  read from the contract, so the UI cannot disagree with what the contract
-  will accept.
+- **Dispute resolution and registry admin** — for whoever the escrow contract
+  names as admin: every disputed term with the context to judge it, and a
+  confirmation step before paying the institution or refunding the sponsor.
+  The same `/admin` page also carries the registry admin panel (visible only
+  to the wallet the registry contract names as admin) to verify pending
+  institutions and suspend verified ones. Both admin addresses are read from
+  their contracts, so the UI cannot disagree with what the contract will
+  accept.
 - **Institutions** — registered schools with verification status and an
   institution profile page listing its grants.
 - **Help / FAQ** (`/help`) — plain-language explanation of escrow,
@@ -53,6 +56,11 @@ sponsor, **Institution** for a registered school and **Disputes** for the escrow
 admin. With no wallet connected every link is shown. On small screens the links
 collapse into a menu button. A sponsor with a term ready to release sees a
 notice on the dashboard and on **My grants**.
+
+A floating **quick actions** toolbar on every page links to what the connected
+wallet can do: create a grant (sponsors), attest a term (institutions), view
+disputes (the escrow admin) and sweep due terms (anyone). On small screens it
+collapses behind a single button.
 
 Writes go through the stellar-sdk contract `Client` with Freighter as the
 signer; reads come from the [`tuitio-backend`](https://github.com/tetedu/tuitio-backend) REST API.
@@ -139,8 +147,50 @@ manifest, and markup snapshots for every page-level component in default,
 loading, error and empty states. Update the page snapshots with
 `pnpm test -- -u` after intended UI changes.
 
+### Accessibility
+
+```bash
+pnpm test:a11y
+```
+
+Scans every page with [axe-core](https://github.com/dequelabs/axe-core) against
+the WCAG 2.x A/AA rules, with and without a connected wallet. Critical
+violations fail the build; milder ones are printed as warnings. A new
+`page.tsx` must be added to `app/a11y.test.tsx` or the suite fails. The scan
+runs in jsdom, which has no layout, so colour contrast still needs a manual
+check.
+
 The app ships a web manifest and icon set, so it can be installed as a
 standalone app from a Chromium-based browser.
+
+The dashboard also shows a small "figures may be out of date" banner when
+`GET /api/indexer` reports the indexer behind by more than
+`NEXT_PUBLIC_INDEXER_LAG_LEDGERS` ledgers (default 20), or a skipped history
+gap that has not been reconciled. It renders nothing while healthy and hides
+itself if the endpoint is unavailable.
+
+### End-to-end smoke test
+
+The Playwright suite in `e2e/` protects the demo flow against a local devstack
+backend and the Next.js dev server: it checks the dashboard stats and both demo
+grants, a grant detail with released and pending terms, and the verified demo
+school on the institutions page.
+
+```bash
+# 1. In tuitio-backend, start the devstack backfilling from before the demo
+#    grant events (0 starts at the chain tip and would miss them).
+START_LEDGER=<ledger-before-demo-grants> go run ./cmd/devstack
+
+# 2. In tuitio-frontend, install the browser once and run the suite.
+pnpm exec playwright install chromium
+E2E_API_URL=http://localhost:8080 pnpm test:e2e
+```
+
+`playwright.config.ts` starts the Next.js dev server itself; set
+`E2E_BASE_URL` if you want to run against an already-running frontend. In CI,
+the `e2e` job in `.github/workflows/ci.yml` runs headless on `workflow_dispatch`
+or a PR labelled `e2e`, when the repository variable `E2E_START_LEDGER` is set.
+It is informational and is not a required check for unrelated PRs.
 
 ## Documentation
 
@@ -153,6 +203,8 @@ standalone app from a Chromium-based browser.
   (props, defaults, examples, accessibility notes).
 - [docs/STATE_MANAGEMENT.md](docs/STATE_MANAGEMENT.md) — where state lives, the
   API-to-component data flow, and caching/revalidation.
+- [docs/PERFORMANCE_BUDGETS.md](docs/PERFORMANCE_BUDGETS.md) — bundle size,
+  FCP, and TTI budgets enforced in CI and how to run them locally.
 
 ## Deployment
 
