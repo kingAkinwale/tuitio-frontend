@@ -31,6 +31,7 @@
     "react-dom": "19.2.8"
   },
   "devDependencies": {
+    "@playwright/test": "^1.66.1",
     "@size-limit/file": "^14.3.0",
     "@tailwindcss/postcss": "^4",
     "@testing-library/dom": "^10.4.2",

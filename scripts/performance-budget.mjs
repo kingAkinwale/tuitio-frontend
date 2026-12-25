@@ -1,4 +1,3 @@
-#!/usr/bin/env node
 // Performance budget gate (#123): checks the built client bundle alongside
 // First Contentful Paint (FCP) and Time to Interactive (TTI) metrics collected
 // by `pnpm perf:measure` (e2e/performance.spec.ts).
