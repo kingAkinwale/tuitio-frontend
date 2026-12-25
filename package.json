@@ -13,6 +13,8 @@
     "size": "size-limit",
     "bundle:check": "node scripts/bundle-size.mjs",
     "bundle:update": "node scripts/bundle-size.mjs --update-history bundle-size/history.json",
+    "perf:measure": "playwright test --config playwright.perf.config.ts",
+    "perf:check": "node scripts/performance-budget.mjs",
     "test:memory": "playwright test e2e/memory.spec.ts",
     "test:e2e": "playwright test",
     "check-env": "node scripts/check-env.mjs",

@@ -37,6 +37,9 @@ next-env.d.ts
 # generated bundle size reports
 /bundle-size/
 
+# generated performance budget reports and metrics
+/perf-results/
+
 # playwright
 /test-results/
 /playwright-report/

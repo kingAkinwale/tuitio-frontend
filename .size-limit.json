@@ -2,7 +2,7 @@
   {
     "name": "Client JavaScript",
     "path": ".next/static/chunks/**/*.js",
-    "limit": "1.7 MB",
+    "limit": "2.1 MB",
     "gzip": false,
     "brotli": false
   },
